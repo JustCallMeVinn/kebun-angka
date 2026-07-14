@@ -111,8 +111,9 @@
   .plot.berhitung{border-color:var(--sun);}
 
   .qrnote{
-    margin-top:30px;background:#FFF3D6;border:2px dashed var(--soil);
-    border-radius:16px;padding:14px 18px;font-size:13px;color:var(--soil);
+    margin-top:30px;background:#FFF3D6;border:3px solid var(--sun);
+    border-radius:16px;padding:16px 20px;font-size:14px;color:var(--navy);
+    text-align:center;font-weight:bold;
   }
 
   /* TOPIC PAGE */
@@ -263,9 +264,7 @@
     </div>
 
     <div class="qrnote">
-      📌 <strong>Untuk mahasiswa/panitia:</strong> setiap kebun bisa dibuka langsung lewat tautan
-      <span class="lcd">#berhitung</span>, <span class="lcd">#tambah</span>, <span class="lcd">#kurang</span> —
-      cocok untuk dibuatkan QR Code masing-masing. File ini berjalan sepenuhnya offline, tanpa perlu internet.
+      🌈 Ayo pilih kebunmu dan mulai berkebun angka! Setiap kebun punya video seru, permainan, dan latihan soal spesial buat kamu. Semangat belajar, anak hebat! 🌟
     </div>
   </section>
 
@@ -292,7 +291,7 @@
       </div>
       <div class="video-tip">
         🍌 Ayo tonton videonya baik-baik, lalu ayo main game dan latihan soalnya bersama-sama! 🌟
-        <span style="display:none" id="videoFileName">berhitung.mp4</span>
+        <span class="lcd" id="videoFileName" style="display:none;">berhitung.mp4</span>
       </div>
     </div>
 
@@ -379,7 +378,7 @@ function openTopic(topic){
   const vp = document.getElementById('videoPlayer');
   document.getElementById('videoFallback').style.display = 'none';
   vp.style.display = 'block';
-  vp.src = 'videos/' + meta.video;
+  vp.src = 'videos/' + encodeURIComponent(meta.video);
 
   score = 0; streak = 0;
   updateScoreboard();
